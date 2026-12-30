@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail && uv python install 3.13 && { [ -d backend/.venv ] || uv venv backend/.venv --python 3.13; } && uv pip install --python backend/.venv/bin/python -e \"./backend[dev]\" && { [ -f backend/.env ] || cp backend/.env.example backend/.env; } && (cd backend && .venv/bin/alembic upgrade head) && (cd frontend && npm ci --no-audit --no-fund)"
+}
